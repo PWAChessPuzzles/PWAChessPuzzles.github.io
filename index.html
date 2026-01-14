@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#0f1115" />
+        <meta
+            name="description"
+            content="Dark mode chess puzzles that work offline."
+        />
+        <title>Midnight Chess Puzzles</title>
+        <link rel="manifest" href="manifest.json" />
+        <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml" />
+        <link
+            rel="stylesheet"
+            href="vendor/chessboardjs/chessboard-1.0.0.min.css"
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="app-shell">
+            <main class="layout">
+                <section class="board-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="puzzleTitle">Puzzle</h2>
+                            <p id="puzzleMeta">—</p>
+                        </div>
+                        <div class="chip" id="puzzleProgress">0 / 0</div>
+                    </div>
+                    <div id="board" class="chess-board"></div>
+                    <div class="panel-footer">
+                        <div class="state-message" id="stateMessage">
+                            Load a puzzle to begin.
+                        </div>
+                        <div class="icon-grid" aria-label="Controls">
+                            <button
+                                class="icon-btn"
+                                id="prevPuzzle"
+                                title="Previous"
+                                aria-label="Previous puzzle"
+                            >
+                                ⟵
+                            </button>
+                            <button
+                                class="icon-btn"
+                                id="nextPuzzle"
+                                title="Next"
+                                aria-label="Next puzzle"
+                            >
+                                ⟶
+                            </button>
+                            <button
+                                class="icon-btn"
+                                id="randomPuzzle"
+                                title="Random"
+                                aria-label="Random puzzle"
+                            >
+                                🎲
+                            </button>
+                            <button
+                                class="icon-btn"
+                                id="resetPuzzle"
+                                title="Reset"
+                                aria-label="Reset puzzle"
+                            >
+                                ↺
+                            </button>
+                            <button
+                                class="icon-btn"
+                                id="flipBoard"
+                                title="Flip board"
+                                aria-label="Flip board"
+                            >
+                                ⇵
+                            </button>
+                            <button
+                                class="icon-btn"
+                                id="showSolution"
+                                title="Show solution"
+                                aria-label="Show solution"
+                            >
+                                ★
+                            </button>
+                        </div>
+                        <span
+                            class="sr-only"
+                            id="offlineStatus"
+                            aria-hidden="true"
+                        ></span>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <script src="vendor/chess.js/chess.js"></script>
+        <script src="vendor/jquery-3.6.4.min.js"></script>
+        <script src="vendor/chessboardjs/chessboard-1.0.0.min.js"></script>
+        <script src="app.js" defer></script>
+    </body>
+</html>
