@@ -14,6 +14,7 @@ const PRECACHE_URLS = [
     "vendor/chessboardjs/chessboard-1.0.0.min.css",
     "icons/icon-192.svg",
     "icons/icon-512.svg",
+    "icons/apple-touch-icon.png",
     "assets/pieces/wikipedia/wK.png",
     "assets/pieces/wikipedia/wQ.png",
     "assets/pieces/wikipedia/wR.png",

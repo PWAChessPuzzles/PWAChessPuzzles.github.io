@@ -25,6 +25,7 @@ let userTurn = true;
 let solutionTimer = null;
 let wrongMarkerTimer = null;
 let successMarkerTimer = null;
+let selectedSquare = null;
 
 const wrongMarkers = [];
 const successMarkers = [];
@@ -68,6 +69,18 @@ const clearHighlights = () => {
     highlightSquares.length = 0;
 };
 
+const clearSelection = () => {
+    if (selectedSquare) {
+        const squareEl = boardElement.querySelector(
+            `.square-${selectedSquare}`
+        );
+        if (squareEl) {
+            squareEl.classList.remove("selected-square");
+        }
+    }
+    selectedSquare = null;
+};
+
 const clearWrongMarkers = () => {
     wrongMarkers.forEach((marker) => marker.remove());
     wrongMarkers.length = 0;
@@ -90,6 +103,7 @@ const highlightMove = (move) => {
     clearHighlights();
     clearWrongMarkers();
     clearSuccessMarkers();
+    clearSelection();
     [move.from, move.to].forEach((square) => {
         const squareEl = boardElement.querySelector(`.square-${square}`);
         if (squareEl) {
@@ -131,6 +145,42 @@ const markSolved = (square) => {
     }, 1200);
 };
 
+const handleSquareClick = (square) => {
+    if (!chess || !userTurn) {
+        return;
+    }
+
+    if (!selectedSquare) {
+        const piece = chess.get(square);
+        if (!piece) {
+            return;
+        }
+        if (piece.color !== chess.turn()) {
+            return;
+        }
+        selectedSquare = square;
+        const squareEl = boardElement.querySelector(`.square-${square}`);
+        if (squareEl) {
+            squareEl.classList.add("selected-square");
+        }
+        return;
+    }
+
+    if (selectedSquare === square) {
+        clearSelection();
+        return;
+    }
+
+    const from = selectedSquare;
+    clearSelection();
+    const result = handleUserMove(from, square);
+    if (result === "snapback") {
+        board.position(chess.fen());
+    } else {
+        board.position(chess.fen());
+    }
+};
+
 const parseSolution = (movesString) =>
     movesString
         .split(";")
@@ -168,6 +218,7 @@ const loadPuzzle = (index) => {
     clearHighlights();
     clearWrongMarkers();
     clearSuccessMarkers();
+    clearSelection();
 };
 
 const registerSolved = () => {
@@ -301,6 +352,7 @@ const initBoard = () => {
         draggable: true,
         pieceTheme: "assets/pieces/wikipedia/{piece}.png",
         onDragStart: (_source, piece) => {
+            clearSelection();
             if (!chess || !userTurn) {
                 return false;
             }
@@ -350,6 +402,17 @@ const attachEvents = () => {
     flipBoardBtn.addEventListener("click", () => board.flip());
     showSolutionBtn.addEventListener("click", showSolution);
     window.addEventListener("resize", () => board.resize());
+
+    boardElement.addEventListener("click", (event) => {
+        const squareEl = event.target.closest(".square-55d63");
+        if (!squareEl || !boardElement.contains(squareEl)) {
+            return;
+        }
+        const square = squareEl.getAttribute("data-square");
+        if (square) {
+            handleSquareClick(square);
+        }
+    });
 
     window.addEventListener("online", setOfflineStatus);
     window.addEventListener("offline", setOfflineStatus);
